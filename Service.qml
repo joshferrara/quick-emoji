@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: root
@@ -19,17 +20,17 @@ Item {
 
   function themeArguments(action) {
     const menuBorder = Border.surfaceSpec(
-      "menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+      "menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
     return [
       "bash",
       root.managerPath,
       action,
       root.sourceDir,
-      root.qmlColor(Color.menu.background),
-      root.qmlColor(Color.menu.text),
-      root.qmlColor(Color.menu.border),
-      root.qmlColor(Color.menu.selectedBackground),
-      root.qmlColor(Color.menu.selectedText),
+      root.qmlColor(Commons.Color.menu.background),
+      root.qmlColor(Commons.Color.menu.text),
+      root.qmlColor(Commons.Color.menu.border),
+      root.qmlColor(Commons.Color.menu.selectedBackground),
+      root.qmlColor(Commons.Color.menu.selectedText),
       String(Style.font.menuFamily || "sans-serif"),
       String(Math.max(0, Style.cornerRadius)),
       root.qmlColor(Border.color(menuBorder)),
@@ -91,7 +92,7 @@ Item {
   }
 
   Connections {
-    target: Color.menu
+    target: Commons.Color.menu
     function onBackgroundChanged() { themeDebounce.restart() }
     function onTextChanged() { themeDebounce.restart() }
     function onBorderChanged() { themeDebounce.restart() }

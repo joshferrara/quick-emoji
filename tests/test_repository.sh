@@ -40,6 +40,11 @@ grep -F 'mv -f' "$root/scripts/manage.sh" | grep -F 'addon_library.new' >/dev/nu
 grep -F 'verify_fcitx_addon' "$root/scripts/manage.sh" >/dev/null
 grep -F 'systemctl --user restart omarchy-fcitx5.service' "$root/scripts/manage.sh" >/dev/null
 grep -F 'Missing standard Omarchy packages:' "$root/scripts/manage.sh" >/dev/null
+grep -F 'import qs.Commons as Commons' "$root/Service.qml" >/dev/null
+grep -F 'Commons.Color.menu' "$root/Service.qml" >/dev/null
+if grep -E '(^|[^A-Za-z0-9_.])Color\.' "$root/Service.qml" >/dev/null; then
+  exit 1
+fi
 grep -F 'Style.cornerRadius' "$root/Service.qml" >/dev/null
 grep -F 'Style.font.body' "$root/Service.qml" >/dev/null
 grep -F 'Border.surfaceSpec' "$root/Service.qml" >/dev/null
